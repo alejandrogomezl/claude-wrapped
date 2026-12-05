@@ -28,10 +28,10 @@ It reads two sources:
    - If they say they downloaded their export but didn't give a path, look for the newest `data-*.zip` in their Downloads folder, tell them which file you found, and confirm before using it. It holds their private chats.
    - Otherwise run without `--chat`. Don't ask about an export unless step 3 finds no Claude Code history.
 
-3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
+3. Build the Wrapped. Pass any other arguments they gave (`--year`, `--name`). If the person writes in Spanish or asks for it in Spanish ("en castellano", "en español"), add `--lang es`: it builds the Audidat Spanish edition (`scripts/es/`) with extra slides (jornada intensiva, Odoo modules, Odoo MCP, insults, Spanish receipts) and opens `claude-wrapped-<year>-es.html` instead. Give the teaser and every later message in Spanish too. The script prints progress to stderr and the finished page path to stdout, then opens the page in their browser.
 
    ```bash
-   node "<this skill folder>/scripts/wrapped.mjs" [--chat "<export path>"]
+   node "<this skill folder>/scripts/wrapped.mjs" [--chat "<export path>"] [--lang es]
    ```
 
    - Big histories take a minute or two (about 2 minutes for 30 GB). Run it in the background if your harness allows, and tell them it's scanning.

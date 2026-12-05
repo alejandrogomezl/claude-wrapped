@@ -2,7 +2,7 @@
 // Claude Wrapped: reads your local Claude Code history and builds a
 // Wrapped-style story page. Everything stays on this computer.
 //
-//   node wrapped.mjs [--year 2026] [--name Alex] [--chat <claude.ai export .zip or folder>] [--out <dir>] [--no-open]
+//   node wrapped.mjs [--year 2026] [--name Alex] [--chat <claude.ai export .zip or folder>] [--out <dir>] [--no-open] [--lang es]
 //
 import fs from 'node:fs';
 import os from 'node:os';
@@ -20,6 +20,7 @@ const argv = process.argv.slice(2);
 const arg = (name, def) => { const i = argv.indexOf('--' + name); return i === -1 ? def : (argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : true); };
 const YEAR = Number(arg('year', new Date().getFullYear()));
 const OPEN = !argv.includes('--no-open');
+const LANG = String(arg('lang', 'en')).toLowerCase();
 const CHAT = (v => (v && v !== true ? String(v) : null))(arg('chat', null));
 const OUT_DIR = path.resolve(String(arg('out', path.join(os.homedir(), 'claude-wrapped'))));
 const CLAUDE_DIR = process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude');
@@ -381,8 +382,13 @@ const html = tpl
   .replace('/*__WRAPPED_DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
   .replaceAll('__AIS_LOGO_DARK__', 'data:image/png;base64,' + b64('ais-logo-on-dark.png'))
   .replaceAll('__AIS_LOGO_LIGHT__', 'data:image/png;base64,' + b64('ais-logo-on-light.png'));
-const htmlPath = path.join(OUT_DIR, `claude-wrapped-${YEAR}.html`);
+let htmlPath = path.join(OUT_DIR, `claude-wrapped-${YEAR}.html`);
 fs.writeFileSync(htmlPath, html);
+if (LANG === 'es') {
+  log('Generando la versión en castellano (edición Audidat)...');
+  const { buildEs } = await import('./es/build.mjs');
+  htmlPath = buildEs({ data: JSON.parse(JSON.stringify(data)), outDir: OUT_DIR });
+}
 
 const t = data.totals;
 log('');

@@ -4,6 +4,35 @@ Your year with Claude, told like Spotify Wrapped. Type `/claude-wrapped` in Clau
 
 Presented by AIS. An unofficial fan project, not affiliated with Anthropic or Spotify.
 
+## 🇪🇸 Edición en castellano para Audidat
+
+Este fork añade una versión en castellano con métricas pensadas para el día a día en Audidat: `--lang es`.
+
+**Instalación** (en Claude Code, o a mano):
+
+```bash
+git clone -b audidat-es https://github.com/alejandrogomezl/claude-wrapped ~/.claude/skills/claude-wrapped
+```
+
+En Windows (PowerShell): `git clone -b audidat-es https://github.com/alejandrogomezl/claude-wrapped "$env:USERPROFILE.claudeskillsaude-wrapped"`
+
+**Uso:** escribe `/claude-wrapped en castellano` en Claude Code, o ejecuta `node scripts/wrapped.mjs --lang es [--name TuNombre]`. Genera `~/claude-wrapped/claude-wrapped-<año>-es.html`.
+
+**Qué añade a los slides originales** (los slides sin datos se saltan solos):
+
+- **Jornada intensiva**: el porcentaje de prompts entre las 8:00 y las 15:00, y los que caen en fin de semana.
+- **Un Quijote**: las palabras que te escribió Claude, medidas en *Quijotes*, y cuántas escribió por cada palabra tuya.
+- **Tu fábrica de Odoo**: módulos de Odoo tocados, ediciones en Python, tests, worktrees, scripts en `odoo shell` y tu módulo más editado.
+- **Conectado a Odoo**: consultas a los MCP de Odoo (producción y sandbox), Chrome y Gmail, y comandos `harrier` y `docker`.
+- **Efecto palanca**: líneas escritas, ficheros, commits, subagentes y tokens.
+- **Momentos de tensión**: cuántas veces has insultado a Claude y tu top de palabrotas (tapadas a medias con asteriscos), y cuántas veces le diste las gracias.
+- **Recibos en castellano**: «por favor», «no funciona», preguntas, «otra vez», «perfecto»...
+- Personalidad, reloj, géneros, fechas, números y tarjeta para compartir, todo en castellano.
+
+Igual que el original, todo se ejecuta en tu ordenador y no se sube nada. El HTML generado incluye tu primer prompt y los nombres de tus proyectos y módulos; la tarjeta final no incluye ninguno de los dos.
+
+El código de esta edición está en `scripts/es/`.
+
 ![Claude Wrapped slides: cover, hours, top model, receipts, personality, and the share card](docs/hero.jpg)
 
 ## What you'll get
