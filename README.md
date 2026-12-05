@@ -14,7 +14,7 @@ Este fork añade una versión en castellano con métricas pensadas para el día 
 git clone -b audidat-es https://github.com/alejandrogomezl/claude-wrapped ~/.claude/skills/claude-wrapped
 ```
 
-En Windows (PowerShell): `git clone -b audidat-es https://github.com/alejandrogomezl/claude-wrapped "$env:USERPROFILE.claudeskillsaude-wrapped"`
+En Windows (PowerShell): `git clone -b audidat-es https://github.com/alejandrogomezl/claude-wrapped "$env:USERPROFILE\.claude\skills\claude-wrapped"`
 
 **Uso:** escribe `/claude-wrapped en castellano` en Claude Code, o ejecuta `node scripts/wrapped.mjs --lang es [--name TuNombre]`. Genera `~/claude-wrapped/claude-wrapped-<año>-es.html`.
 
